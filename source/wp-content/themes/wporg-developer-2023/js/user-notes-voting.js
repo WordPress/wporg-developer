@@ -4,7 +4,7 @@
  */
 
 ( function( $, wp ) {
-	$( '#comments' ).on( 'click', 'a.user-note-voting-up, a.user-note-voting-down', function( event ) {
+	$( '.wp-block-wporg-code-reference-comments .comment-list' ).on( 'click', 'a.user-note-voting-up, a.user-note-voting-down', function( event ) {
 		event.preventDefault();
 
 		var $item = $( this ),

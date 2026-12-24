@@ -67,7 +67,7 @@ class DevHub_User_Contributed_Notes_Voting {
 			wp_register_script(
 				'wporg-developer-user-notes-voting',
 				get_stylesheet_directory_uri() . '/js/user-notes-voting.js',
-				array( 'wp-a11y' ),
+				array( 'jquery', 'wp-a11y' ),
 				filemtime( dirname( __DIR__ ) . '/js/user-notes-voting.js' ),
 				true
 			);
