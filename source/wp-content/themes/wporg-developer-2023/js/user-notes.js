@@ -16,8 +16,7 @@
 	// Actions for when the page is ready.
 	document.addEventListener( 'DOMContentLoaded', function () {
 		// Set wpAdminBar.
-		wpAdminBar =
-			! document.querySelector( '#wpadminbar' ) || document.querySelector( '#wpadminbar' ).length ? 32 : 0;
+		wpAdminBar = document.querySelector( '#wpadminbar' )?.offsetHeight ?? 0;
 		// Display form and scroll to it
 		if ( '#respond' === window.location.hash ) {
 			showCommentForm();
@@ -66,7 +65,7 @@
 		}
 	}
 
-	if ( ! commentForm || ! commentForm.length ) {
+	if ( ! commentForm ) {
 		return;
 	}
 
@@ -81,36 +80,4 @@
 	QTags.addButton( 'php', 'php', '[php]', '[/php]', '', '', '', 'comment' );
 	QTags.addButton( 'js', 'js', '[js]', '[/js]', '', '', '', 'comment' );
 	QTags.addButton( 'inline-code', 'inline code', '<code>', '</code>', '', '', '', 'comment' );
-
-	// Override tab within user notes textarea to actually insert a tab character.
-	// Copied from code within core's wp-admin/js/common.js.
-	commentForm.bind( 'keydown.wpevent_InsertTab', function ( e ) {
-		const elementTarget = e.target;
-		let scroll, sel;
-
-		if ( e.key !== 'Tab' || e.ctrlKey || e.altKey || e.shiftKey ) return;
-
-		if ( elementTarget.getAttribute( 'data-tab-out' ) === 'true' ) {
-			elementTarget.setAttribute( 'data-tab-out', 'false' );
-			return;
-		}
-
-		const selStart = elementTarget.selectionStart;
-		const selEnd = elementTarget.selectionEnd;
-		const val = elementTarget.value;
-
-		if ( document.selection ) {
-			elementTarget.focus();
-			sel = document.selection.createRange();
-			sel.text = '\t';
-		} else if ( selStart >= 0 ) {
-			scroll = elementTarget.scrollTop;
-			elementTarget.value = val.substring( 0, selStart ).concat( '\t', val.substring( selEnd ) );
-			elementTarget.selectionStart = elementTarget.selectionEnd = selStart + 1;
-			elementTarget.scrollTop = scroll;
-		}
-
-		if ( e.stopPropagation ) e.stopPropagation();
-		if ( e.preventDefault ) e.preventDefault();
-	} );
 } )();
