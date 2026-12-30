@@ -20,12 +20,23 @@
 			},
 			function( data ) {
 				if ( '0' !== data ) {
-					$item.closest( '.user-note-voting' ).replaceWith( data );
+					var hadFocus = $item.is( document.activeElement ),
+						$voting = $( $.parseHTML( data ) );
+
+					$item.closest( '.user-note-voting' ).replaceWith( $voting );
+					if ( hadFocus ) {
+						$voting.find( 'a[data-vote="' + $item.attr( 'data-vote' ) + '"]' ).trigger( 'focus' );
+					}
 					wp.a11y.speak( $( '.user-note-voting-count', comment ).text() );
 				}
 			},
 			'text'
-		);
+		).fail( function( jqXHR ) {
+			// Follow the link only when the server rejected the vote. A repeated vote cancels the first.
+			if ( jqXHR.status >= 400 && jqXHR.status < 500 ) {
+				window.location = $item.attr( 'href' );
+			}
+		} );
 
 		return false;
 	} );

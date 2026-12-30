@@ -129,7 +129,7 @@ class DevHub_User_Contributed_Notes_Voting {
 			self::show_voting( (int) $_POST['comment'] );
 			die();
 		}
-		die( 0 );
+		die( '0' );
 	}
 
 	/**
