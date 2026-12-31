@@ -409,7 +409,7 @@ class WPORG_Explanations {
 		$expl_action = array();
 
 		if ( $expl ) {
-			if ( ! current_user_can( 'edit_posts', $expl->ID ) ) {
+			if ( ! current_user_can( 'edit_post', $expl->ID ) ) {
 				return $actions;
 			}
 
